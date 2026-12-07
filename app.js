@@ -343,14 +343,67 @@
     tlFill.style.height = Math.min(100, Math.max(4, ((window.innerHeight * 0.72 - r.top) / Math.max(1, r.height)) * 100)) + '%';
   }, { passive: true });
 
-  /* 6. Contact — PhD, Fall 2027 (Exact Original Heading & Wording) */
+  /* 6. Contact — PhD, Fall 2027 + Contact Dialog Modal + Telemetry Visitor Pill */
   const CT = document.getElementById('contactContent');
-  const visitEl = h('span', { class: 'mono', id: 'visitCount', title: '1,190 visitors' }, '1.19k Visitors');
+  const visitNum = h('span', { class: 'visit-num mono', id: 'visitCount' }, '1.190k');
+  const visitPill = h('div', { class: 'visit-pill', title: '1,190 visitors' },
+    h('span', { class: 'visit-dot', 'aria-hidden': 'true' }),
+    visitNum,
+    h('span', { class: 'visit-lbl mono' }, 'Visitors')
+  );
+
+  /* Contact Modal Dialog */
+  const cStatus = h('span', { class: 'cstatus mono' }, '');
+  const fEmail = h('input', { type: 'email', name: 'email', required: 'true', placeholder: 'professor@university.edu' });
+  const fSubj = h('input', { type: 'text', name: 'subject', required: 'true', placeholder: 'PhD Inquiry / Research Collaboration' });
+  const fMsg = h('textarea', { name: 'message', required: 'true', placeholder: 'Write your message...' });
+  const cForm = h('form', { class: 'cform' },
+    h('div', { class: 'cfield' }, h('label', { class: 'mono' }, 'Your email'), fEmail),
+    h('div', { class: 'cfield' }, h('label', { class: 'mono' }, 'Subject'), fSubj),
+    h('div', { class: 'cfield' }, h('label', { class: 'mono' }, 'Message'), fMsg),
+    h('div', { class: 'cmodal-foot' },
+      cStatus,
+      h('button', { class: 'btn primary', type: 'submit' }, 'Send message →')
+    )
+  );
+  const closeModal = () => modalBg.classList.remove('open');
+  const openModal = (e) => {
+    if (e) e.preventDefault();
+    cStatus.textContent = '';
+    modalBg.classList.add('open');
+    setTimeout(() => fEmail.focus(), 120);
+  };
+  const modalBg = h('div', { class: 'cmodal-bg', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Contact Usama Ikram' },
+    h('div', { class: 'cmodal' },
+      h('div', { class: 'cmodal-head' },
+        h('div', {}, h('h3', {}, 'Send a message'), h('p', { class: 'mono' }, 'To: ' + S.links.email)),
+        h('button', { class: 'cmodal-x', type: 'button', 'aria-label': 'Close', onclick: closeModal }, '×')
+      ),
+      cForm
+    )
+  );
+  modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalBg.classList.contains('open')) closeModal(); });
+  document.body.append(modalBg);
+
+  cForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const subject = encodeURIComponent(fSubj.value.trim());
+    const body = encodeURIComponent('From: ' + fEmail.value.trim() + '\n\n' + fMsg.value.trim());
+    window.location.href = `mailto:${S.links.email}?subject=${subject}&body=${body}`;
+    cStatus.textContent = 'Opening your email app…';
+    setTimeout(() => { cForm.reset(); closeModal(); }, 900);
+  });
+
+  /* Wire nav Contact links to open the modal */
+  document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener('click', openModal));
+
   CT.append(
     h('h2', {}, 'PhD, Fall 2027'),
     h('p', {}, S.seeking),
     h('div', { class: 'cta-row' },
-      h('a', { class: 'btn primary', href: 'mailto:' + S.links.email }, S.links.email),
+      h('button', { class: 'btn primary', type: 'button', onclick: openModal }, 'Send a message'),
+      h('a', { class: 'btn', href: 'mailto:' + S.links.email }, S.links.email),
       h('button', { class: 'btn', type: 'button', onclick: e => window.UI.copyEmail(e.currentTarget) }, 'Copy email'),
       h('a', { class: 'btn', href: S.cv, target: '_blank', rel: 'noopener' }, 'CV (PDF)'),
       h('a', { class: 'btn', href: S.links.github, target: '_blank', rel: 'noopener' }, 'GitHub'),
@@ -358,10 +411,10 @@
     ),
     h('div', { class: 'foot-line mono' },
       h('span', {}, S.name + ' · ' + S.affiliation),
-      h('span', {}, visitEl, ' · Updated ' + S.updated)
+      visitPill
     )
   );
-  SC.pearlNetwork(document.getElementById('contactCanvas'));
+  SC.contactManifold3D(document.getElementById('contactCanvas'));
 
   /* Active section nav highlight + reveal + charts + lightbox */
   const sIO = new IntersectionObserver(es => es.forEach(en => {
