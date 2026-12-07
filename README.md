@@ -1,10 +1,11 @@
 # Usama Ikram
 
 **MS Candidate in Artificial Intelligence · DGIST (Daegu, Republic of Korea)**  
-Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory (IIVS)](https://iivs.dgist.ac.kr/wordpress), [Daegu Gyeongbuk Institute of Science and Technology (DGIST)](https://www.dgist.ac.kr/)
+Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory (IIVS)](https://iivs.dgist.ac.kr/wordpress), [Daegu Gyeongbuk Institute of Science and Technology (DGIST)](https://www.dgist.ac.kr/)  
+Advisor: Prof. Inkyu Moon
 
 [Website](https://uikram.github.io/usamaikram.github.io) ·
-[CV (PDF)](https://uikram.github.io/usamaikram.github.io/Usama_Ikram_CV.pdf) ·
+[CV (PDF)](https://uikram.github.io/usamaikram.github.io/assets/Usama_Ikram_CV.pdf) ·
 [usamaikram@dgist.ac.kr](mailto:usamaikram@dgist.ac.kr) ·
 [GitHub](https://github.com/uikram) ·
 [LinkedIn](https://www.linkedin.com/in/usamaikram/)
@@ -13,100 +14,108 @@ Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory (IIVS)](
 
 ## Overview
 
-I am a graduate researcher in the [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress) at [DGIST](https://www.dgist.ac.kr/), working on computer vision and multimodal AI. Most of my work takes large pretrained models, adapts them to a new domain with LoRA, and then checks what they keep, what they lose, and whether they hold up where they are actually used.
+I build imaging and vision-language models and test them against what they are used for, from a cell’s dry mass to an answer’s grounding in visual evidence. My goal is multimodal AI that is grounded, measurable, and deployable in healthcare and the life sciences.
 
-So far that has meant SAM-family segmentation models adapted to quantitative cell phase images, CLIP and a generative vision-language model tested inside a real-time control loop, networks that recover phase and cell masks directly from raw holograms in digital holographic microscopy, and a 63-study clinical evidence synthesis on paediatric type 1 diabetes. Before my MS, I spent two years in industry building computer vision, time-series anomaly detection, and LLM-based evaluation systems, including on-device inference on embedded hardware.
+I am a graduate researcher in the [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress) at [DGIST](https://www.dgist.ac.kr/), advised by Prof. Inkyu Moon. My work adapts large pretrained models to new domains and then checks what they keep, what they lose, and whether they hold up where they are used: SAM-family segmentation models on quantitative phase images of cells, a network that recovers phase and cell masks directly from raw holograms, and CLIP and a generative vision-language model tested against the timing limit of a real-time control loop. With collaborators in Chile and Ireland, I also led a systematic review on paediatric type 1 diabetes. Before my MS, I spent almost two years in industry building computer vision, time-series, and embedded AI systems.
 
-> **Prospective PhD (Fall 2027):** I am looking for funded PhD positions starting in Fall 2027 (or mid-to-late 2027 intakes) to work on vision-language models, multimodal LLMs, and foundation model adaptation for healthcare and biomedical imaging, with a focus on explainable and trustworthy AI. Across my current work and research outreach, I focus on how parameter-efficient fine-tuning (such as LoRA on SAM, MedSAM, and CLIP) reshapes representations: preserving rare morphological or clinical subgroups that full fine-tuning erases, bridging the gap between fluent generative VLMs and spatially grounded visual encoders for clinical report generation and pathology, embedding physical and measurement constraints into learned reconstruction and segmentation, and auditing failure modes that aggregate accuracy or Dice scores hide. **I am also open to remote research collaborations.**
-
----
-
-## Unifying Research Thread
-
-Across my graduate manuscripts (**M1–M4**) and earlier medical imaging projects, one empirical theme recurs: **aggregate benchmark averages routinely conceal who a model fails and whether its output is physically or clinically usable.**
-
-1. **Tail & Subgroup Preservation:** MobileNet-UNet reproduced the integrated phase of `93.4%` of cells to within 5%, the best of the three models, yet lost two or three of the four morphological classes in two of three seeds; LoRA-adapted EdgeSAM (`r=8`) and MobileSAM (`r=32`) kept all four classes in every seed, whereas full fine-tuning of MobileSAM lost a class in two of three seeds (**M2**).
-2. **Measurement over Pixel Overlap:** A 1-pixel contour perturbation shifts per-cell dry mass by `4.8%` while Dice remains `0.974` (**M1**); adding a cell-level integrated-phase preservation term (cIPP) to Dice raises the share of cells reproduced to within 5% in all `12` paired runs of every architecture (EdgeSAM `59.9%` → `77.5%`; Holm-adjusted p = `0.0029`) without a significant change in mean Dice (**M2**).
-3. **Closed-Loop & Evidence Auditing:** A fluent generative VLM (`442.02 ms`) violates a `37.77 ms` closed-loop stability bound by `11.7×` while scoring `51.25%` vs `85.95%` on linear-probe separability (**M3**); mapping `297` associations across `63` paediatric T1D studies shows `100%` (`26/26`) significance in emotional wellbeing versus `68%` (`101/148`) in physiology, a gap that may partly reflect how these factors are studied and reported (**M4**).
+> **Prospective PhD (Fall 2027):** I am looking for a funded PhD position starting in Fall 2027 in multimodal AI, vision-language models, and computer vision for healthcare and biomedical imaging. I am also open to research collaborations.
 
 ---
 
-## Research Interests
+## Core Research Thread
 
-1. **Low-Rank Adaptation, Learned Rank & Subgroup Survival Under Scarce Labels** *(Anchored in M2 & M3)*  
-   Investigating rank-constrained parameterisation `B Diag(v) A` with ℓ₁ soft-thresholding on singular values `v` across attention layers when adapting SAM, MedSAM, or DINO backbones to long-tailed pathology and cell datasets; separating shared low-rank subspaces from minority-specific directions so dominant classes cannot overwrite rare phenotypes; and diagnosing silent rare-class collapse during test-time adaptation.
-2. **Bridging the Generative–Discriminative Gap & Verifying Grounding in Medical VLMs** *(Anchored in M3 & M2)*  
-   Understanding why generative multimodal objectives lose linear feature separability compared to contrastive encoders (`51.25%` vs `85.95%` in M3); designing hybrid or distilled training so medical VLMs retain both open-ended clinical reasoning and sharp discriminative boundaries; and verifying that generated radiology or pathology claims are anchored to segmented anatomical regions or quantitative measurements.
-3. **Explaining & Calibrating Zero-Shot Readout Shifts in Adapted Vision-Language Models** *(Anchored in M3 & Knee OA)*  
-   Regularising cross-modal projection alignment when parameter-efficient fine-tuning rotates zero-shot readout (`+6.05%` on EuroSAT vs `−4.37%` on object-centric benchmarks at unchanged `85.69%` linear-probe accuracy in M3); applying concept-level and language-grounded attribution to separate genuine domain transfer from spurious shortcuts; and calibrating clinical VLM uncertainty under noisy or varied prompts.
-4. **Physics- & Measurement-Grounded Learning and Composite Objective Co-Design** *(Anchored in M1 & M2)*  
-   Characterising when known physical operators (angular-spectrum propagation, optical mass conservation) regularise inverse reconstruction and when composite losses conflict (`+1.4` percentage-point dry-mass error increase in M1; in M2, phase-mask contrast and boundary-gradient alignment added no consistent gain once a cell-level phase term was present, and a whole-image phase term did not improve per-cell fidelity); training segmentation models directly for downstream clinical and metrological accuracy; and leveraging cross-modality consistency for label-free adaptation.
-5. **Delay-Aware & Safety-Critical Closed-Loop Perception (Barrier States & Hardware Co-Design)** *(Anchored in M3, M1 & Industry)*  
-   Co-designing delay-compensated state estimation and control barrier functions with adaptive-rate VLM perception inside analytical stability bounds (`τ < 37.77 ms` nominal; `18.76 ms` under `±50%` parameter uncertainty); targeting actual memory-bandwidth bottlenecks rather than parameter counts alone (`65%` fewer decoder parameters yielded only `6–7%` GPU speedup in M1); and routing frames between fast contrastive encoders (`17.92 ms`) and generative VLMs on edge hardware (Jetson Nano, RK3588).
-6. **Subpopulation Bias Auditing & Evidence-Weighted Clinical Decision Support** *(Anchored in M4, M2 & ADNI)*  
-   Fusing longitudinal physiological signals (CGM time series, neuroimaging, microscopy) with psychosocial and demographic context without inheriting literature reporting skew (`68%` vs `100%` domain significance in M4's PEARL framework); building automated subgroup auditing pipelines across demographic and acquisition-site slices; and developing LLM-assisted living systematic review workflows.
+Across my graduate manuscripts (**M1–M4**), one empirical theme recurs: **aggregate benchmark averages routinely conceal rare-class failures, measurement errors, and deployment bottlenecks.**
+
+1. **Rare Classes:** The model that delineated cells best (MobileNet-UNet, `93.4%` within 5% of reference integrated phase) stopped predicting two or three of four cell classes in two of three seeds; LoRA-adapted MobileSAM (`r = 32`) kept all four classes in every seed (**M2**).
+2. **Measurement, Not Overlap:** Moving every reference boundary out by one pixel changed measured per-cell dry mass by `4.8%` while Dice stayed at `0.974` (**M1**); adding a cell-level integrated-phase preservation loss (cIPP) to Dice improved cells within 5% of reference integrated phase in all `12/12` paired runs per architecture (EdgeSAM `59.9% → 77.5%`; Holm-adjusted `p = 0.0029`) with Dice unchanged (**M2**).
+3. **Timing and Evidence:** A fluent generative VLM scored `51.25%` under linear probing against `85.95%` for CLIP and ran at `442.02 ms`—`11.7×` over the closed-loop `37.77 ms` stability bound (**M3**); across `63` paediatric T1D studies (`297` associations), emotional wellbeing reached `100%` (`26/26`) significance versus `68%` (`101/148`) in physiology, a pattern potentially reflecting selective reporting (**M4**).
 
 ---
 
-## Manuscripts
+## Publications & Manuscripts
 
-All four manuscripts are first-authored (with **M4** as corresponding author). **M2 has been revised and resubmitted** to *Applied Physics B: Lasers and Optics*, **M4 is under revision** at *Pediatric Diabetes*, and **M1 and M3 are under peer review**. None has been accepted or published yet; detailed summaries, figures, and public code repositories are available on the [website](https://uikram.github.io/usamaikram.github.io) and linked below.
+All four manuscripts are first-authored (`†` corresponding author). **One manuscript is accepted** (**M2**, *Applied Physics B: Lasers and Optics*, December 2026) and **three are under review or revision** (**M1**, **M3**, **M4**). Manuscripts under review are not publicly available; interactive summaries, charts, and figures are on the [website](https://uikram.github.io/usamaikram.github.io).
 
-### M1 · Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement
-* **Authors:** **Usama Ikram**, Inkyu Moon
-* **Status:** Under review · [Public Code](https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis)
-* **Summary:** One `9.6M`-parameter network (MobileNetV2 encoder, dual U-Net decoders for sin/cos phase and foreground probability) maps a raw off-axis or in-line Gabor hologram directly to unwrapped phase and cell segmentation masks in `8.39 ms` per `900×900` field (ONNX FP16, RTX A5000) across `800` fields of three cancer cell lines (HeLa, PC-3, T24) over three training seeds.
-* **Key Findings:**
-  * Reduced off-axis matched-cell dry-mass MAPE from `22.0%` (classical FFT + Otsu) to `17.4%` at comparable Dice (`0.834` vs `0.825`), with `0.593` overall detection recall (`0.912` interior vs `0.212` within `32 px` of the field boundary).
-  * Reached `r = 0.867` phase correlation on in-line Gabor holograms (`21.3%` dry-mass MAPE) where single-shot classical propagation failed to separate cells from twin-image artifacts (`r = −0.21`).
-  * Demonstrated that a `±1 px` boundary shift changes per-cell dry mass by `4.8%` while Dice remains `0.974`, and reported verified negative results where measurement-aware integrated-phase losses increased per-cell error by `+1.4` percentage points beyond seed variation.
+### Accepted
 
-### M2 · Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation
+#### M2 · Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation
 * **Authors:** **Usama Ikram**, Youhyun Kim, Inkyu Moon
-* **Status:** **Revised and resubmitted**, *Applied Physics B: Lasers and Optics* · [Public Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
-* **Summary:** Treats the predicted cell boundary as a measurement domain. A cell-level integrated-phase preservation (cIPP) loss, computed on background-referenced phase in radians, constrains the phase inside each predicted cell and is added to a class-weighted Dice loss. MobileSAM, EdgeSAM, and MobileNet-UNet encoders are adapted with LoRA to `248` single-channel 32-bit red-blood-cell phase maps (`141` training, `41` validation, `66` test images; `2,563` scored test cells) with four morphological classes. Each architecture was trained at four LoRA ranks and with full fine-tuning, under seven loss configurations and three seeds (`315` runs), with the rank chosen on the validation images.
+* **Status:** **Accepted (December 2026)**, *Applied Physics B: Lasers and Optics* · [Public Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
+* **Summary:** Treats each predicted cell boundary as the region over which phase is integrated into dry mass, adding a cell-level integrated-phase preservation loss (cIPP) to Dice for LoRA-adapted EdgeSAM, MobileSAM, and MobileNet-UNet across `315` runs (three architectures, four LoRA ranks and full fine-tuning, seven loss configurations, three seeds) on `248` phase maps (`66` test images, `2,563` scored cells).
 * **Key Findings:**
-  * Adding cIPP to Dice raised the share of cells whose integrated phase was within 5% of the reference in all `12` paired runs of every architecture (median gains `+16.4`, `+1.5`, and `+25.5` percentage points for EdgeSAM, MobileSAM, and MobileNet-UNet; Holm-adjusted p = `0.0029`) without a significant change in mean Dice. Replacing the whole-image phase term with cIPP in the full objective raised the share from `80.0%` to `87.1%` (`36` of `36` pairs); phase-mask contrast and boundary-gradient alignment added no consistent gain, so Dice + cIPP is the proposed objective.
-  * At the selected ranks, MobileSAM (`r=32`) reproduced `90.9 ± 1.4%` of cells to within 5% (mean Dice `0.809`) and EdgeSAM (`r=8`) `74.5 ± 2.3%` (`0.724`), both keeping all four classes in every seed; MobileNet-UNet (`r=16`, `93.4%`) lost two or three classes in two of three seeds and is reported as a failure case. With cells as the unit and storage days as blocks, the cIPP gain was significant for EdgeSAM and MobileNet-UNet but not for MobileSAM.
-  * Matched-cell dry mass deviated from the annotation-derived value by a median `1.9%`, `1.1%`, and `0.9%`; a few cells merged with a touching neighbour set the 95% limits of agreement (about `±4–6 pg`). Over 47 days of storage, predictions reproduced the decrease in cell area, but predicted dry mass showed a storage-dependent bias against the annotation. Absolute dry mass was not independently validated, and the data come from one sample series.
-  * Merged forward pass in ONNX Runtime, strict FP32, RTX A5000: `3.38 ms` for EdgeSAM (`296` images/s) and `25.07 ms` for MobileSAM.
+  * Adding cIPP improved `12/12` paired runs per architecture (Holm-adjusted `p = 0.0029`; median `+16.4` percentage points on EdgeSAM) with Dice unchanged.
+  * EdgeSAM cells within 5% of reference integrated phase rose from `59.9%` (Dice only) to `77.5%` (Dice + cIPP), outperforming `+ PMC + BGA` (`59.9%`) and full global IPP (`67.8%`).
+  * MobileSAM (`r = 32`) achieved `90.9%` of cells within 5% while retaining all four classes in every seed; MobileNet-UNet (`93.4%`) lost two or three of four classes in two of three seeds.
+  * Over `47` days of storage, predicted dry mass carried a storage-dependent bias that could be mistaken for biological change.
 
-### M3 · Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction
+### Under Revision
+
+#### M4 · Determinants of Glycaemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map
+* **Authors:** **Usama Ikram**`†`, Abey Jose, Francisca C. Eyzaguirre, Alejandro Mac Cawley
+* **Status:** Under revision, *Pediatric Diabetes* · PROSPERO `CRD420251045872`
+* **Summary:** PROSPERO-registered systematic review with co-authors at the University of Limerick and Pontificia Universidad Católica de Chile, reported to PRISMA 2020 with two independent reviewers at every stage and MMAT quality appraisal. Screened `5,406` records across four databases to include `63` studies and organise `297` factor-study associations into the five-domain **PEARL framework** (`47` determinants).
+* **Key Findings:**
+  * Share of tested associations reaching significance by domain: Emotional `100%` (`26/26`), Autonomy `90%` (`19/21`), Relationships `86%` (`30/35`), Lifestyle `78%` (`52/67`), and Physiology `68%` (`101/148`).
+  * The most consistent results came from the smallest evidence base, potentially reflecting selective reporting.
+
+### Under Review
+
+#### M3 · Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction
 * **Authors:** **Usama Ikram**, Youhyun Kim, Inkyu Moon
 * **Status:** Under review, *IEEE Transactions on Human-Machine Systems* · [Public Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
-* **Summary:** Derives an analytical closed-loop transport-delay stability bound (`τ_max = 37.77 ms` nominal; `18.76 ms` worst-case under `±50%` human-loop parameter variation) using a first-order Padé approximation and the Routh-Hurwitz criterion, benchmarking CLIP, LoRA-CLIP (`0.98M` trainable parameters, `0.65%`), and a generative Frozen Prefix-LM.
+* **Summary:** Treats a foundation model’s inference latency as a transport delay inside a control loop, derives the analytical stability bound using a Padé approximation and the Routh–Hurwitz criterion (`37.77 ms` nominal; `18.76 ms` under `±50%` parameter variation), and benchmarks CLIP, LoRA-CLIP (`0.65%` trainable parameters), and a generative Frozen Prefix-LM in software-in-the-loop simulation.
 * **Key Findings:**
-  * Merged LoRA-CLIP satisfied the stability bound at `17.92 ms` worst-case latency (`14.34 ms` mean vs `22.87 ms` unmerged, saving `+8.5 ms` of adapter kernel overhead), whereas autoregressive token decoding pushed the Frozen Prefix-LM to `442.02 ms` (`11.7×` over the bound) despite an `8.25 ms` visual encoder.
-  * LoRA-CLIP retained 5-dataset linear-probe representation quality (`85.69%` vs `85.95%` base CLIP, compared to `51.25%` for the generative Prefix-LM) while rotating zero-shot readout (`+6.05%` on EuroSAT, `−4.37%` on object-centric datasets).
+  * Worst-case latency: merged LoRA-CLIP met the bound at `17.92 ms` (vs `27.01 ms` unmerged), whereas the Frozen Prefix-LM reached `442.02 ms` (`11.7×` over the bound), driven mainly by autoregressive decoding despite an `8.25 ms` visual encoder.
+  * Across five datasets, LoRA-CLIP held linear-probe accuracy (`85.69%` vs `85.95%` base CLIP; `51.25%` for the generative VLM) while zero-shot accuracy rose `+6.05%` on EuroSAT and fell `4.37%` on object-centric data.
 
-### M4 · Determinants of Glycaemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map
-* **Authors:** **Usama Ikram** *(corresponding author)*, Abey Jose, Francisca C. Eyzaguirre, Alejandro Mac Cawley
-* **Status:** Under revision, *Pediatric Diabetes* · PROSPERO `CRD420251045872`
-* **Summary:** PRISMA 2020 systematic review and MMAT quality appraisal screening `5,406` records across PubMed, Embase, Scopus, and Web of Science to synthesise `63` studies and `297` factor-study associations into the **PEARL framework** (`47` determinants across `12` sub-domains and `5` domains: Physiology & Clinical Status, Emotional & Psychological Wellbeing, Autonomy & Engagement in Self-Care, Relationships & Family Dynamics, and Lifestyle, Learning & Living Environment).
+#### M1 · Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement
+* **Authors:** **Usama Ikram**, Inkyu Moon
+* **Status:** Under review · [Public Code](https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis)
+* **Summary:** One `9.6M`-parameter dual-decoder network maps a raw off-axis or in-line hologram directly to a quantitative phase map and a cell mask in `8.39 ms`, followed by a fixed per-cell dry-mass measurement chain, evaluated on `800` fields of three human cancer cell lines under control and four drugs.
 * **Key Findings:**
-  * Physiology accounted for `31.9%` of distinct determinants (`15/47`) but `49.8%` of all tested associations (`148/297`), while nine determinants rested on a single study.
-  * Well-replicated physiological determinants reached significance `68%` (`101/148`) of the time versus `100%` (`26/26`) for emotional and psychological wellbeing, identifying substantial selective reporting skew in the psychosocial literature.
+  * Reduced off-axis matched-cell dry-mass error from `22.0%` (tested classical pipeline) to `17.4%` at similar Dice, with detection recall of `0.912` for interior cells versus `0.212` at the field boundary.
+  * Achieved `r = 0.867` phase recovery on in-line holograms where the tested classical reconstruction reached `r = −0.21`.
+  * Showed that a one-pixel boundary shift changes dry mass by `4.8%` while Dice stays at `0.974`, and reported negative results where two measurement-aware losses increased dry-mass error beyond seed variation.
+
+### Ongoing Research
+
+* **Reliability-aware prioritisation of type 1 diabetes patients** *(with Prof. Alejandro Mac Cawley)*: Prioritising patients for appointments by clinical need rather than waiting time using the public MetaboNet dataset, with a planned second stage on allocating patients to hospitals and doctors. Ongoing; no results yet.
 
 ---
 
-## Undergraduate Research Projects & Industry Experience
+## Experience
 
-| Role / Project | Organisation / Period | Highlights |
+| Role | Organisation & Period | Highlights |
 |---|---|---|
-| **Graduate Researcher** | IIVS Lab, DGIST (`Sep 2025 – present`) | LoRA adaptation of vision and vision-language models, closed-loop VLM deployability (`M3`), and learned phase reconstruction & segmentation in digital holographic microscopy (`M1`, `M2`) |
-| **AI & ML Scientist** | NASTP, Rawalpindi (`Jul – Sep 2025`) | YOLO surveillance detection/segmentation pipelines, autoencoder multimodal representation learning, neural compression/encryption, LLM candidate evaluation, and RK3588 edge deployment |
-| **AI Research Engineer** | DeepChain, Islamabad (`Jul 2023 – Mar 2025`) | CNN, LSTM, and autoencoder models for vibration-based predictive maintenance, time-series anomaly detection, Bluetooth trilateration, and sensor-to-terminal data integrity |
-| **[Knee Osteoarthritis Grading](https://github.com/uikram/Knee_Osteoarthritis_Classification)** | Undergraduate Research | 8-CNN ensemble with mixed hard/soft voting on `8,260` OAI radiographs (`76.93%` accuracy), audited with Grad-CAM and LIME on joint space narrowing |
-| **[Alzheimer's Early Detection](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease)** | NUST Final-Year Thesis (Grade A) | CNN classification on ADNI neuroimaging with ridge regression for clinical scores and SVM progression modelling, deployed on an NVIDIA Jetson Nano |
+| **Graduate Researcher** | IIVS Laboratory, DGIST, Daegu (`Sep 2025 – Present`) | Physics-aware segmentation and learned hologram reconstruction for quantitative phase imaging (`M1`, `M2`); representation and latency evaluation of VLMs inside real-time control loops (`M3`) |
+| **International Collaboration** | PUC Chile & University of Limerick (`Aug 2025 – Present`) | Led a PROSPERO-registered systematic review of `63` studies on paediatric type 1 diabetes (`M4`); ongoing work on reliability-aware patient prioritisation |
+| **AI and ML Scientist** | National Aerospace Science and Technology Park (NASTP), Rawalpindi (`Jul 2025 – Sep 2025`) | YOLO detection and ROI segmentation pipelines for defence surveillance; on-device inference on RK3588 embedded boards; LLM applicant scoring, CV-specific quiz generation, and inconsistency flagging; autoencoder and neural compression benchmarks |
+| **AI Research Engineer** | Deep Chain Solutions, Islamabad (`Jul 2023 – Mar 2025`) | CNN, LSTM, and autoencoder models for time-series forecasting and Industry 4.0; vibration-based fault classification and reconstruction-error defect detection on injection-moulding machines; production-phase identification; Bluetooth trilateration; field sensor-to-collector data-loss diagnostics; client quality and scrap-reduction reporting |
 
 ---
 
-## Education & Technical Skills
+## Education & Honours
 
-* **MS in Artificial Intelligence**, [DGIST](https://www.dgist.ac.kr/), Republic of Korea (`Sep 2025 – expected Jun 2027`) · **GPA: 3.86 / 4.30**  
-  *Coursework:* Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0), Deep Learning Lab (A0), Random Variables and Random Processes (B+), Linear Systems (B+).
-* **BE in Electrical Engineering**, [NUST](https://nust.edu.pk/) College of E&ME, Rawalpindi (`Sep 2019 – Jun 2023`) · **CGPA: 3.27 / 4.00** (Final-Year Project Grade: A).
-* **Technical Stack:** Python, C++, CUDA, MATLAB, SQL, LaTeX · PyTorch, TensorFlow, Hugging Face Transformers, PEFT (LoRA), ONNX Runtime (FP16), OpenCV, scikit-learn · Off-axis & in-line holographic reconstruction (angular-spectrum propagation, Gerchberg-Saxton) · Embedded inference on NVIDIA Jetson Nano & Rockchip RK3588.
+* **MS in Artificial Intelligence (Thesis-Based)**, [DGIST](https://www.dgist.ac.kr/), Republic of Korea (`Sep 2025 – Jun 2027`, expected)  
+  *Advisor:* Prof. Inkyu Moon · **GPA: 3.86 / 4.30** · *Coursework:* Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0), Deep Learning Lab (A0), Random Variables and Random Processes, Linear Systems.
+* **Bachelor of Electrical Engineering**, [NUST](https://nust.edu.pk/) College of Electrical and Mechanical Engineering, Rawalpindi (`Sep 2019 – Jun 2023`)  
+  **CGPA: 3.27 / 4.00** · *Thesis (A):* [Early detection of Alzheimer’s disease on edge devices](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease) (Advisors: Dr Naeem Ul Islam, Dr Kamran Aziz Bhatti).
+* **Honours & Scholarships:**
+  * DGIST Government Scholarship, DGIST (`Aug 2025 – Present`)
+  * Certificate of Excellence, IoT Research and Development, Deep Chain Solutions (`2024`)
+  * Certificate of Appreciation, Artificial Intelligence Department, Deep Chain Solutions (`2023`)
+
+---
+
+## Technical Skills & Languages
+
+* **Deep learning:** CNNs, LSTMs, autoencoders, vision transformers; LoRA and PEFT fine-tuning; PyTorch, Hugging Face Transformers, TensorFlow
+* **Computer vision:** Semantic and instance segmentation (SAM-family, U-Net), object detection (YOLO), Grad-CAM, LIME
+* **Multimodal AI:** CLIP and generative vision-language models; zero-shot, few-shot, and linear-probe evaluation
+* **Scientific imaging:** Quantitative phase imaging, off-axis and in-line hologram reconstruction, per-cell dry-mass measurement
+* **Evaluation:** Multi-seed paired tests, permutation and bootstrap tests, Bland–Altman agreement, Padé / Routh–Hurwitz stability analysis, PRISMA 2020
+* **Deployment & Programming:** Python, C++, CUDA, MATLAB, SQL, LaTeX; ONNX Runtime (FP16/FP32), latency and energy profiling, RK3588, Jetson Nano, Docker, Git
+* **Languages:** English (IELTS Academic 7.5, CEFR C1); Urdu (native)
 
 ---
 
@@ -114,11 +123,16 @@ All four manuscripts are first-authored (with **M4** as corresponding author). *
 
 ```text
 .
-├── index.html                        # Main academic profile & interactive research portfolio
+├── .nojekyll                         # Serve static assets directly on GitHub Pages
+├── index.html                        # Interactive academic portfolio, boundary demo & live lab
+├── data.js                           # Single source of truth for bio, papers, metrics & CV data
+├── common.css                        # Shared layout, typography, and motion styles
+├── common.js                         # Shared UI helpers, animated charts, and figure lightbox
+├── viz.js                            # Interactive Live Lab canvases (hologram, cells, latency scope)
 ├── README.md                         # Repository documentation & research summary
-├── Usama_Ikram_CV.pdf                # Curriculum Vitae (PDF)
-├── Profile Picture.jpg               # Profile portrait
-└── assets/                           # Verified manuscript figures (M1–M4)
+└── assets/
+    ├── Usama_Ikram_CV.pdf            # Curriculum Vitae (PDF)
+    ├── profile.jpg                   # Profile portrait
     ├── m1_fig1_pipeline_overview.png
     ├── m1_fig3_phase_predictions.png
     ├── m1_fig7_boundary_sensitivity.png
@@ -129,7 +143,4 @@ All four manuscripts are first-authored (with **M4** as corresponding author). *
     ├── m3_fig1_delay_framework.png
     ├── m3_fig2_step_response.png
     ├── m3_fig3_degradation_curves.png
-    └── m4_fig4_pearl_framework.svg   # Cropped Figure 4 from the Pediatric Diabetes submission
-```
-
----
+    └── m4_fig4_pearl_framework.svg   # PEARL framework figure (Pediatric Diabetes submission)
