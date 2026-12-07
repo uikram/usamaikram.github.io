@@ -32,7 +32,7 @@
 
   document.getElementById('heroContent').append(
     h('div', { class: 'hero-grid' },
-      h('div', { class: 'hero-in-left hero-in' },
+      h('div', { class: 'hero-in-left' },
         h('div', { class: 'eyebrow mono' }, S.role + ' · DGIST'),
         h('h1', {}, S.name),
         h('div', { class: 'affil' }, S.affiliation),
@@ -345,7 +345,7 @@
 
   /* 6. Contact — PhD, Fall 2027 (Exact Original Heading & Wording) */
   const CT = document.getElementById('contactContent');
-  const visitEl = h('span', { class: 'mono', title: '1,190 visitors' }, '1.19k Visitors');
+  const visitEl = h('span', { class: 'mono', id: 'visitCount', title: '1,190 visitors' }, '1.19k Visitors');
   CT.append(
     h('h2', {}, 'PhD, Fall 2027'),
     h('p', {}, S.seeking),
@@ -361,24 +361,6 @@
       h('span', {}, visitEl, ' · Updated ' + S.updated)
     )
   );
-  (function initVisitorCounter() {
-    const BASE = 1190;
-    const key = 'ui_site_visited';
-    const endpoint = sessionStorage.getItem(key)
-      ? 'https://abacus.jasoncameron.dev/get/usamaikram.github.io/visits'
-      : 'https://abacus.jasoncameron.dev/hit/usamaikram.github.io/visits';
-    fetch(endpoint)
-      .then(r => r.ok ? r.json() : null)
-      .then(d => {
-        if (!d || typeof d.value !== 'number') return;
-        sessionStorage.setItem(key, '1');
-        const total = BASE + d.value;
-        visitEl.textContent = (total >= 1000 ? (total / 1000).toFixed(2) + 'k' : total) + ' Visitors';
-        visitEl.title = total.toLocaleString() + ' visitors';
-      })
-      .catch(() => {});
-  })();
-
   SC.pearlNetwork(document.getElementById('contactCanvas'));
 
   /* Active section nav highlight + reveal + charts + lightbox */
