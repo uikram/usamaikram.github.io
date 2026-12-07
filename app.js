@@ -47,8 +47,7 @@
         )
       ),
       h('div', { class: 'portrait-col' },
-        h('img', { class: 'portrait', src: S.photo, alt: 'Portrait of Usama Ikram' }),
-        h('div', { class: 'portrait-note mono' }, S.statusLine)
+        h('img', { class: 'portrait', src: S.photo, alt: 'Portrait of Usama Ikram' })
       )
     ),
     h('div', { class: 'thread-strip' }, S.thread.map(t =>
