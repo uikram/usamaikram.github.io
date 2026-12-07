@@ -34,7 +34,7 @@ Across my graduate manuscripts (**M1–M4**), one empirical theme recurs: **aggr
 
 ## Publications & Manuscripts
 
-All four manuscripts are first-authored (`†` corresponding author). **One manuscript is accepted** (**M2**, *Applied Physics B: Lasers and Optics*, December 2026) and **three are under review or revision** (**M1**, **M3**, **M4**). Manuscripts under review are not publicly available; interactive summaries, charts, and figures are on the [website](https://uikram.github.io/usamaikram.github.io).
+All four manuscripts are first-authored (`†` corresponding author). **One manuscript is accepted** (**M2**, *Applied Physics B: Lasers and Optics*, December 2026) and **three are under review or revision** (**M1**, **M3**, **M4**). Manuscripts under review are not publicly available; interactive demonstrations, charts, and figures are on the [website](https://uikram.github.io/usamaikram.github.io).
 
 ### Accepted
 
@@ -124,15 +124,19 @@ All four manuscripts are first-authored (`†` corresponding author). **One manu
 ```text
 .
 ├── .nojekyll                         # Serve static assets directly on GitHub Pages
-├── index.html                        # Interactive academic portfolio, boundary demo & live lab
+├── index.html                        # Academic portfolio entry point
+├── styles.css                        # Refined dark scientific theme & responsive layout
 ├── data.js                           # Single source of truth for bio, papers, metrics & CV data
-├── common.css                        # Shared layout, typography, and motion styles
+├── common.css                        # Shared chart, lightbox, and scroll-reveal styles
 ├── common.js                         # Shared UI helpers, animated charts, and figure lightbox
-├── viz.js                            # Interactive Live Lab canvases (hologram, cells, latency scope)
+├── viz.js                            # Interactive hologram, cell, grounding, and stream canvases
+├── scenes.js                         # Procedural 3D hero cell, boundary scanner, control loop & PEARL network
+├── app.js                            # Page assembly, Live Lab controls, case-study drawers & timeline
 ├── README.md                         # Repository documentation & research summary
 └── assets/
     ├── Usama_Ikram_CV.pdf            # Curriculum Vitae (PDF)
     ├── profile.jpg                   # Profile portrait
+    ├── favicon.svg                   # Browser tab icon
     ├── m1_fig1_pipeline_overview.png
     ├── m1_fig3_phase_predictions.png
     ├── m1_fig7_boundary_sensitivity.png
