@@ -596,5 +596,88 @@
     }
   }
 
-  window.SCENES = { heroCell3D, boundaryLab, controlLoop, pearlNetwork, miniPreview };
+  /* =========================================================================
+     6. CLOSING CONTACT BAND: 3D Rotating Holographic Torus Manifold
+     ========================================================================= */
+  function contactManifold3D(canvas) {
+    const { ctx, size } = makeCanvas(canvas);
+    const U = 24, V = 18;
+    const R = 1.05, rTube = 0.42;
+    const sparks = Array.from({ length: 28 }, (_, i) => ({
+      u: (i / 28) * Math.PI * 2,
+      v: Math.random() * Math.PI * 2,
+      sp: 0.35 + Math.random() * 0.35,
+      col: i % 3 === 0 ? '#fbbf24' : (i % 2 === 0 ? '#5eead4' : '#60a5fa')
+    }));
+
+    runLoop(canvas, (t) => {
+      const [W, H] = size();
+      ctx.clearRect(0, 0, W, H);
+      const cx = W * 0.78, cy = H * 0.48;
+      const scale = Math.min(W * 0.22, H * 0.48);
+
+      const glow = ctx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 1.9);
+      glow.addColorStop(0, 'rgba(45, 212, 191, 0.22)');
+      glow.addColorStop(0.5, 'rgba(96, 165, 250, 0.09)');
+      glow.addColorStop(1, 'rgba(8, 13, 23, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      const rotY = t * 0.32, rotX = 0.65 + Math.sin(t * 0.22) * 0.22;
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const proj = (x0, y0, z0) => {
+        const x1 = x0 * cosY - z0 * sinY, z1 = x0 * sinY + z0 * cosY;
+        const y2 = y0 * cosX - z1 * sinX, z2 = y0 * sinX + z1 * cosX;
+        const k = 3.8 / (3.8 + z2);
+        return { x: cx + x1 * scale * k, y: cy + y2 * scale * k, z: z2, k };
+      };
+
+      const grid = [];
+      for (let i = 0; i < U; i++) {
+        grid[i] = [];
+        const u = (i / U) * Math.PI * 2;
+        for (let j = 0; j < V; j++) {
+          const v = (j / V) * Math.PI * 2;
+          const wave = 1 + 0.08 * Math.sin(3 * u + t * 0.9);
+          const rr = R + rTube * Math.cos(v) * wave;
+          const x0 = rr * Math.cos(u);
+          const y0 = rTube * Math.sin(v) * wave;
+          const z0 = rr * Math.sin(u);
+          grid[i][j] = { ...proj(x0, y0, z0), phase: 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(u + v + t * 0.6)) };
+        }
+      }
+
+      for (let i = 0; i < U; i++) {
+        for (let j = 0; j < V; j++) {
+          const a = grid[i][j];
+          const b = grid[(i + 1) % U][j];
+          const c = grid[i][(j + 1) % V];
+          const alpha = Math.max(0.08, Math.min(0.85, (1.2 - a.z) * 0.44));
+          const [cr, cg, cb] = phaseColor(a.phase);
+          ctx.strokeStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;
+          ctx.lineWidth = (0.9 + (1.2 - a.z) * 0.35) * DPR;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+          if (i % 2 === 0) { ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); }
+          ctx.stroke();
+        }
+      }
+
+      sparks.forEach(s => {
+        const u = s.u + t * s.sp, v = s.v + t * s.sp * 1.6;
+        const rr = R + (rTube + 0.06) * Math.cos(v);
+        const p = proj(rr * Math.cos(u), (rTube + 0.06) * Math.sin(v), rr * Math.sin(u));
+        ctx.fillStyle = s.col;
+        ctx.globalAlpha = Math.max(0.18, Math.min(0.92, (1.2 - p.z) * 0.55));
+        ctx.shadowColor = s.col; ctx.shadowBlur = 10 * DPR;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * p.k * DPR, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  window.SCENES = { heroCell3D, boundaryLab, controlLoop, pearlNetwork, miniPreview, contactManifold3D };
 })();

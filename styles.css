@@ -291,7 +291,7 @@ a:hover { color: #5eead4; }
   position: relative; margin-top: 84px; padding: 84px 28px 56px;
   border-top: 1px solid var(--line); overflow: hidden;
 }
-#contactCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.3; pointer-events: none; }
+#contactCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.58; pointer-events: none; }
 .contact-in { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; }
 .contact-in h2 { font-family: 'Newsreader', Georgia, serif; font-size: clamp(30px, 4vw, 42px); font-weight: 500; margin-bottom: 12px; }
 .contact-in p { max-width: 700px; color: #cbd5e1; font-size: 15.5px; margin-bottom: 24px; }
@@ -321,3 +321,64 @@ a:hover { color: #5eead4; }
   .hon-row { flex-direction: column; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Sleek Telemetry Visitor Pill */
+.visit-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 5px 13px; border-radius: 999px;
+  background: rgba(14, 22, 38, 0.85);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  color: var(--ink); font-size: 12px;
+  box-shadow: 0 0 18px -8px rgba(45, 212, 191, 0.45);
+  transition: border-color 0.2s, transform 0.2s var(--ease);
+}
+.visit-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+.visit-dot {
+  position: relative; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 8px var(--accent);
+}
+.visit-dot::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid var(--accent); opacity: 0.6;
+  animation: radar 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes radar { 0% { transform: scale(0.7); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
+.visit-num { font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
+.visit-lbl { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* Contact Dialog Modal */
+.cmodal-bg {
+  position: fixed; inset: 0; z-index: 95;
+  background: rgba(5, 9, 17, 0.76); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+}
+.cmodal-bg.open { opacity: 1; pointer-events: auto; }
+.cmodal {
+  width: 100%; max-width: 500px; background: var(--bg-elev);
+  border: 1px solid rgba(45, 212, 191, 0.32); border-radius: 16px;
+  padding: 26px 28px; box-shadow: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
+  transform: translateY(14px) scale(0.98); transition: transform 0.28s var(--ease);
+}
+.cmodal-bg.open .cmodal { transform: translateY(0) scale(1); }
+.cmodal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.cmodal-head h3 { font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 500; color: #f8fafc; line-height: 1.15; }
+.cmodal-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.cmodal-x {
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer;
+}
+.cmodal-x:hover { color: var(--ink); border-color: var(--accent); }
+.cform { display: grid; gap: 14px; }
+.cfield label { display: block; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+.cfield input, .cfield textarea {
+  width: 100%; background: #080d17; border: 1px solid var(--line-strong);
+  border-radius: 9px; padding: 10px 13px; color: var(--ink); font: inherit; font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cfield input:focus, .cfield textarea:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.14);
+}
+.cfield textarea { min-height: 116px; resize: vertical; }
+.cmodal-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+.cstatus { font-size: 12.5px; color: var(--accent); }
