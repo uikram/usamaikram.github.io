@@ -415,6 +415,19 @@
     )
   );
   SC.contactManifold3D(document.getElementById('contactCanvas'));
+  (function initVisitorCounter() {
+    const BASE = 1190, key = 'ui_site_visited';
+    const url = sessionStorage.getItem(key)
+      ? 'https://abacus.jasoncameron.dev/get/usamaikram.github.io/visits'
+      : 'https://abacus.jasoncameron.dev/hit/usamaikram.github.io/visits';
+    fetch(url).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || typeof d.value !== 'number') return;
+      sessionStorage.setItem(key, '1');
+      const total = BASE + d.value;
+      visitNum.textContent = (total / 1000).toFixed(3) + 'k';
+      visitPill.title = total.toLocaleString() + ' visitors';
+    }).catch(() => {});
+  })();
 
   /* Active section nav highlight + reveal + charts + lightbox */
   const sIO = new IntersectionObserver(es => es.forEach(en => {
