@@ -1,138 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Usama Ikram</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e293b'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%232dd4bf' stroke-width='1.8' stroke-opacity='0.5'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='24' font-weight='600' fill='%23eef2f7'%3EUI%3C/text%3E%3Ccircle cx='49' cy='15' r='3.5' fill='%232dd4bf'/%3E%3C/svg%3E">
-<meta name="description" content="Usama Ikram, MS candidate in AI at DGIST: vision-language models, quantitative phase imaging and healthcare AI.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css">
-<style>
-:root{--bg:#1e293b;--panel:#273449;--ink:#eef2f7;--muted:#a9b6c8;--line:#3a4a63;--accent:#2dd4bf;--track:#334155;--hi:#f87171}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15.5px}
-a{color:var(--accent);text-decoration:none}
-.mono{font-family:'JetBrains Mono',monospace}
-header.top{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;z-index:10;background:rgba(30,41,59,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header.top b{font-weight:600}header.top nav a{color:var(--muted);margin-left:20px;font-size:14px}header.top nav a:hover{color:var(--ink)}
-.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
-#cells{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(10,14,20,.3),rgba(10,14,20,.95) 75%)}
-.hi-in{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:110px 28px 40px;display:grid;grid-template-columns:1fr 180px;gap:40px;align-items:center}
-.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-h1{font-size:clamp(40px,6vw,72px);line-height:1;margin:12px 0 18px;font-weight:600;letter-spacing:-.02em}
-.lede{font-size:20px;color:#c9d4e0;max-width:720px}
-.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);padding:10px 18px;border-radius:10px;color:var(--ink);font-size:14px;background:var(--panel);transition:.2s}
-.btn:hover{border-color:var(--accent);box-shadow:0 0 0 3px rgba(45,212,191,.15)}
-.btn.p{background:var(--accent);color:#04201c;border-color:var(--accent);font-weight:600}
-.portrait{width:180px;height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--line);filter:grayscale(.2) contrast(1.05)}
-.legend{position:absolute;bottom:16px;right:24px;z-index:2;font-size:11px;color:var(--muted)}
-.sec{max-width:1100px;margin:0 auto;padding:80px 28px 10px}
-h2{font-size:34px;font-weight:600;margin-bottom:8px}.sub{color:var(--muted);margin-bottom:30px;max-width:760px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
-.glow:before{content:'';position:absolute;inset:-1px;border-radius:16px;padding:1px;background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),rgba(45,212,191,.55),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.demo{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:center}
-#cell{width:320px;height:320px;border-radius:12px;background:#05080d}
-.demo .big{font-size:54px;font-weight:600;color:var(--accent);line-height:1}
-input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0}
-.small{font-size:12.5px;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 16px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px}
-.tab.on{color:#04201c;background:var(--accent);border-color:var(--accent)}
-.pv{display:none}.pv.on{display:block;animation:fade .45s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.pv .st{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-right:8px}
-.pv .st.review,.pv .st.revision{border-color:#7c8aa0;color:#c3cfdd}
-.pv h3{font-size:24px;line-height:1.3;margin:12px 0 6px;font-weight:600}
-.au{color:var(--muted);font-size:14px;margin-bottom:12px}
-.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:16px}
-.mets{display:grid;gap:12px}
-.met{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d131d}.met b{font-size:22px;color:var(--accent);display:block}.met span{font-size:13px;color:var(--muted)}
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:16px}
-.figs img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff;opacity:.92;transition:.25s}.figs img:hover{opacity:1;transform:scale(1.02)}
-.notes{margin:14px 0 0 18px;color:var(--muted);font-size:14px}.notes li{margin:4px 0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.xp{padding:18px 20px}.xp .w{font-size:12px;color:var(--accent)}.xp b{display:block;font-size:17px}.xp .at{color:var(--muted);font-size:14px}.xp ul{margin:8px 0 0 18px;color:var(--muted);font-size:14px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}.row span{color:var(--muted);white-space:nowrap}
-footer{max-width:1100px;margin:60px auto 0;padding:24px 28px 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:860px){.hi-in{grid-template-columns:1fr}.portrait{width:120px;height:150px}.demo,.grid2,.cols{grid-template-columns:1fr}#cell{width:100%;max-width:320px;height:auto;aspect-ratio:1}header.top nav{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usama Ikram</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="description" content="Usama Ikram, MS candidate in AI at DGIST: vision-language models, quantitative phase imaging and healthcare AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<header class="top"><b>Usama Ikram</b><nav><a href="#demo">Boundary</a><a href="#lab">Live lab</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header>
-<section class="hero"><canvas id="cells" aria-hidden="true"></canvas>
-  <div class="hi-in" id="heroIn"></div></section>
-<section class="sec" id="demo"></section>
-<section class="sec" id="lab"></section>
-<section class="sec" id="research"></section>
-<section class="sec" id="experience"></section>
-<section class="sec" id="contact"></section>
-
-<script src="data.js"></script><script src="common.js"></script><script src="viz.js"></script>
-<script>
-const S=SITE,{h,chart}=UI;
-document.getElementById('heroIn').append(h('div',{},h('div',{class:'eyebrow mono'},S.role+' · DGIST'),h('h1',{},S.name),h('p',{class:'lede'},S.focus),
-  h('div',{class:'cta'},h('a',{class:'btn p',href:'#research'},'See the research'),h('a',{class:'btn',href:S.cv,target:'_blank'},'CV (PDF)'),h('a',{class:'btn',href:S.links.github,target:'_blank'},'GitHub'),h('a',{class:'btn',href:'mailto:'+S.links.email},'Email'))),
-  h('img',{class:'portrait',src:S.photo,alt:'Portrait of Usama Ikram'}));
-/* decorative drifting cells */
-(()=>{const c=document.getElementById('cells'),x=c.getContext('2d');let W,H,cells=[];const rs=()=>{W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio};rs();addEventListener('resize',rs);
-for(let i=0;i<46;i++)cells.push({x:Math.random(),y:Math.random(),r:18+Math.random()*26,vx:(Math.random()-.5)*.0003,vy:(Math.random()-.5)*.0003,p:Math.random()*6});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function f(t){x.clearRect(0,0,W,H);for(const k of cells){if(!still){k.x+=k.vx;k.y+=k.vy;if(k.x<0||k.x>1)k.vx*=-1;if(k.y<0||k.y>1)k.vy*=-1}
- const r=k.r*devicePixelRatio*(1+.04*Math.sin(t/900+k.p)),g=x.createRadialGradient(k.x*W,k.y*H,r*.1,k.x*W,k.y*H,r);
- g.addColorStop(0,'rgba(250,204,21,.85)');g.addColorStop(.45,'rgba(45,212,191,.55)');g.addColorStop(.8,'rgba(59,130,246,.25)');g.addColorStop(1,'rgba(10,14,20,0)');
- x.fillStyle=g;x.beginPath();x.arc(k.x*W,k.y*H,r,0,7);x.fill()} if(!still)requestAnimationFrame(f)}requestAnimationFrame(f)})();
-/* interactive boundary demo (toy model) */
-const D=document.getElementById('demo');
-D.append(h('h2',{},'Why a boundary is a measurement'),h('p',{class:'sub'},'In holographic microscopy, a cell’s dry mass is its phase summed inside the predicted boundary. Drag the slider to move the boundary outward and watch the measurement change while the overlap score barely moves.'));
-const cv=h('canvas',{id:'cell',width:640,height:640});const big=h('div',{class:'big mono'},'0.0%');const dice=h('div',{class:'mono',style:'margin-top:8px'},'Dice 1.000');
-const sl=h('input',{type:'range',min:-4,max:4,step:1,value:0,'aria-label':'Boundary shift in pixels'});const lab=h('div',{class:'small mono'},'shift: 0 px');
-D.append(h('div',{class:'panel glow'},h('div',{class:'demo'},cv,h('div',{},h('div',{class:'small'},'Change in summed phase (toy cell)'),big,dice,sl,lab,
-  h('p',{class:'small',style:'margin-top:14px'},'On a synthetic cell. In the dry-mass study, moving every reference boundary out by one pixel changed measured dry mass by 4.8% while Dice stayed at 0.974.')))));
-(()=>{const x=cv.getContext('2d'),N=64,R=20,px=10,cx=32,cy=32;const ph=(i,j)=>{const d=Math.hypot(i-cx,j-cy);return d<R+6?Math.max(0,Math.cos(Math.min(d/(R+6),1)*Math.PI/2))**1.4:0};
- let ref=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(Math.hypot(i-cx,j-cy)<=R)ref+=ph(i,j);
- function draw(s){x.clearRect(0,0,640,640);let sum=0,inter=0,a=0,b=0;
-  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=ph(i,j);x.fillStyle=`hsl(${190-v*150},80%,${8+v*55}%)`;x.fillRect(i*px,j*px,px,px);
-   const d=Math.hypot(i-cx,j-cy),inR=d<=R,inS=d<=R+s;if(inS){sum+=v;a++}if(inR)b++;if(inR&&inS)inter++}
-  x.strokeStyle='rgba(255,255,255,.55)';x.setLineDash([6,6]);x.beginPath();x.arc(cx*px,cy*px,R*px,0,7);x.stroke();
-  x.setLineDash([]);x.strokeStyle='#2dd4bf';x.lineWidth=3;x.beginPath();x.arc(cx*px,cy*px,(R+s)*px,0,7);x.stroke();
-  big.textContent=(s>=0?'+':'')+((sum-ref)/ref*100).toFixed(1)+'%';dice.textContent='Dice '+(2*inter/(a+b)).toFixed(3);lab.textContent='shift: '+(s>0?'+':'')+s+' px  (dashed = reference)'}
- sl.addEventListener('input',()=>draw(+sl.value));draw(0)})();
-document.querySelectorAll('.glow').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}));
-/* research tabs */
-const RS=document.getElementById('research');RS.append(h('h2',{},'Research'),h('p',{class:'sub'},'Four first-author manuscripts. '+S.statusLine));
-const tabs=h('div',{class:'tabs'}),views=h('div',{class:'panel'});
-S.papers.forEach((p,i)=>{tabs.append(h('button',{class:'tab'+(i?'':' on'),onclick:e=>{tabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));e.target.classList.add('on');views.querySelectorAll('.pv').forEach((v,k)=>v.classList.toggle('on',k===i));UI.animateCharts(views)}},p.id+' · '+p.status));
- views.append(h('div',{class:'pv'+(i?'':' on')},h('span',{class:'st '+p.statusClass+' mono'},p.status),h('span',{class:'small'},p.venue),h('h3',{},p.title),h('div',{class:'au',html:UI.authors(p.authors)}),h('p',{},p.tldr),
-  h('div',{class:'grid2'},h('div',{class:'mets'},p.metrics.map(m=>h('div',{class:'met'},h('b',{class:'mono'},m.v),h('span',{},m.l)))),h('div',{},chart(p.chart),h('ul',{class:'notes'},p.notes.map(n=>h('li',{},n))))),
-  h('div',{class:'figs'},p.figs.map(f=>h('img',{src:f.src,alt:f.cap,'data-fig':f.src,'data-cap':p.id+' · '+f.cap,loading:'lazy'}))),
-  p.code?h('a',{class:'btn',style:'display:inline-block;margin-top:16px',href:p.code,target:'_blank'},'Code →'):null))});
-RS.append(tabs,views,h('div',{class:'panel',style:'margin-top:18px'},h('b',{},'Ongoing · '+S.ongoing[0].t),h('p',{class:'small',style:'margin-top:6px;font-size:14px'},S.ongoing[0].d)));
-const EX=document.getElementById('experience');EX.append(h('h2',{},'Experience'),h('p',{class:'sub'},'Research at DGIST, an international collaboration, and almost two years of industry AI.'),
- h('div',{class:'cols'},S.experience.map(e=>h('div',{class:'panel xp glow'},h('div',{class:'w mono'},e.when),h('b',{},e.what),h('div',{class:'at'},e.where),h('ul',{},e.pts.map(x=>h('li',{},x)))))),
- h('div',{class:'cols',style:'margin-top:30px'},h('div',{},h('h2',{style:'font-size:24px'},'Education'),S.education.map(e=>h('div',{class:'row',style:'display:block'},h('b',{},e.what+' · '+e.where),h('div',{class:'small'},e.when),h('div',{class:'small'},e.d)))),
- h('div',{},h('h2',{style:'font-size:24px'},'Honours'),S.honours.map(x=>h('div',{class:'row'},h('div',{},h('b',{},x.t),' · '+x.d),h('span',{},x.when))),
-  h('h2',{style:'font-size:24px;margin-top:24px'},'Skills'),S.skills.map(([a,b])=>h('div',{class:'row',style:'display:block'},h('b',{},a+': '),h('span',{class:'small',style:'white-space:normal'},b))))));
-document.querySelectorAll('.glow').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}));
-const CT=document.getElementById('contact');CT.append(h('h2',{},'PhD, Fall 2027'),h('p',{class:'sub'},S.seeking),h('div',{class:'cta'},h('a',{class:'btn p',href:'mailto:'+S.links.email},S.links.email),h('button',{class:'btn',onclick:e=>UI.copyEmail(e.target)},'Copy email'),h('a',{class:'btn',href:S.links.linkedin,target:'_blank'},'LinkedIn')));
-
-(function(){
- const LB=document.getElementById('lab');
- const cell=(ht,cap,extra)=>{const v=h('div',{class:'viz',style:'height:'+ht+'px'},h('canvas'));return [v,h('div',{class:'panel',style:'padding:14px'},v,extra||null)]};
- const [hv,hp]=cell(260,'');
- const [cv,cp]=cell(260,'');
- const sl=h('input',{type:'range','aria-label':'Model latency in milliseconds'}),ro=h('span');
- const [sv,sp]=cell(220,'',h('div',{class:'viz-ctl'},'latency',sl,ro));
- const [gv,gp]=cell(220,'');
- const [tv,tp]=cell(180,'');
- LB.append(h('h2',{},'Live lab'),
-  h('div',{class:'cols'},hp,cp),h('div',{class:'cols',style:'margin-top:18px'},sp,gp),h('div',{style:'margin-top:18px'},tp));
- VIZ.hologram(hv.querySelector('canvas'));VIZ.cells(cv.querySelector('canvas'));VIZ.scope(sv.querySelector('canvas'),{slider:sl,readout:ro});
- VIZ.grounding(gv.querySelector('canvas'));VIZ.stream(tv.querySelector('canvas'));
-})();
-document.querySelector('#heroIn>div').classList.add('hero-in');UI.reveal('.sec>h2,.sec>.sub,.panel,.row');UI.animateCharts();UI.initLightbox();
-</script>
+  <div class="scroll-prog" id="scrollProg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Usama Ikram</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#lab">Live lab</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv js-cv-link" href="assets/Usama_Ikram_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobNav">Menu</button>
+    </div>
+  </header>
+  <nav class="mob-nav" id="mobNav" aria-label="Mobile navigation">
+    <a href="#lab">Live lab</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a class="js-cv-link" href="assets/Usama_Ikram_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+  </nav>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><canvas id="heroBgCanvas"></canvas></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-in" id="heroContent"></div>
+    </section>
+    <div class="lab-band" id="lab"><section class="sec" id="labSection"></section></div>
+    <section class="sec" id="research"></section>
+    <section class="sec" id="experience"></section>
+    <section class="contact-band" id="contact">
+      <canvas id="contactCanvas" aria-hidden="true"></canvas>
+      <div class="contact-in" id="contactContent"></div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="viz.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
